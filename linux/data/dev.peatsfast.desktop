@@ -1,0 +1,31 @@
+[Desktop Entry]
+Type=Application
+Name=Peats Fast
+GenericName=Headphone Controls
+Comment=Noise control, equaliser and battery for the SoundPEATS Space Pro
+Exec=peats-fast
+Icon=dev.peatsfast
+Categories=Qt;KDE;AudioVideo;Audio;
+StartupNotify=true
+Keywords=headphones;bluetooth;anc;soundpeats;
+Actions=cycle;anc;transparency;off;
+
+[Desktop Action cycle]
+Name=Next noise control mode
+Icon=dev.peatsfast
+Exec=peats-fast anc cycle
+
+[Desktop Action anc]
+Name=Noise cancelling
+Icon=dev.peatsfast-anc-symbolic
+Exec=peats-fast anc on
+
+[Desktop Action transparency]
+Name=Transparency
+Icon=dev.peatsfast-transparency-symbolic
+Exec=peats-fast anc transparency
+
+[Desktop Action off]
+Name=Noise control off
+Icon=dev.peatsfast-off-symbolic
+Exec=peats-fast anc off

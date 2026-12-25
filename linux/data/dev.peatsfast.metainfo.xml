@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.peatsfast</id>
+  <name>Peats Fast</name>
+  <summary>Fast controls for SoundPEATS Space Pro headphones</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <description>
+    <p>Noise control, equaliser, game and movie mode, and battery for the Space Pro, in a window, in the system tray and on the command line.</p>
+  </description>
+  <launchable type="desktop-id">dev.peatsfast.desktop</launchable>
+  <provides><binary>peats-fast</binary></provides>
+</component>

@@ -1,0 +1,20 @@
+# Signing key: never commit
+*.jks
+*.keystore
+keystore.properties
+
+# Android
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# Arch packages
+linux/arch/src/
+linux/arch/pkg/
+*.pkg.tar.*
+
+# Editors
+.idea/
+.vscode/
+dist/

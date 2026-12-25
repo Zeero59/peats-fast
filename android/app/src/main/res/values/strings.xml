@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Peats Fast</string>
+    <string name="app_name_long">Space Pro</string>
+    <string name="connected">Connected</string>
+    <string name="connecting">Connecting…</string>
+    <string name="not_connected">Not connected</string>
+    <string name="battery">Battery %1$d percent</string>
+    <string name="tile">Noise control</string>
+    <string name="anc_on">Noise cancelling</string>
+    <string name="anc_transparency">Transparency</string>
+    <string name="anc_off">Off</string>
+    <string name="game">Game mode</string>
+    <string name="game_about">Less delay between picture and sound</string>
+    <string name="movie">Movie mode</string>
+    <string name="movie_about">Sound tuned for films</string>
+    <string name="multipoint">Two devices at once</string>
+    <string name="multipoint_about">The headphones may reconnect after a change</string>
+    <string name="ldac">LDAC</string>
+    <string name="ldac_about">Higher quality; can turn other modes off</string>
+    <string name="eq">Equaliser</string>
+    <string name="flat">Reset sliders</string>
+    <string name="prompt">Voice prompt volume</string>
+    <string name="haptics">Vibration</string>
+    <string name="strong">Strong</string>
+    <string name="light">Light</string>
+    <string name="add_tile">Add Quick Settings tile</string>
+    <string name="copy_log">Copy diagnostics</string>
+    <string name="copied">Copied</string>
+    <string name="need_permission">Allow access to nearby devices so the app can reach your headphones.</string>
+    <string name="allow">Allow</string>
+    <string name="bluetooth_off">Bluetooth is off.</string>
+    <string name="turn_on">Turn on</string>
+    <string name="not_paired">No paired Space Pro found. Pair it in Bluetooth settings, or choose it here if you renamed it.</string>
+    <string name="offline">Can’t reach the headphones. Check that they’re switched on, and force stop the SoundPEATS app: only one app can control them at a time.</string>
+    <string name="silent">Connected, but the headphones aren’t answering. Force stop the SoundPEATS app, then switch the headphones off and on.</string>
+    <string name="wrong_model">This isn’t a Space Pro (it reports %1$s), so the equaliser is hidden.</string>
+    <string name="bluetooth_settings">Bluetooth settings</string>
+    <string name="choose">Choose headphones</string>
+</resources>

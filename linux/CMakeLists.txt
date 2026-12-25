@@ -1,0 +1,50 @@
+cmake_minimum_required(VERSION 3.21)
+project(peats-fast VERSION 2.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+find_package(Qt6 6.6 REQUIRED COMPONENTS Core DBus Network Quick QuickControls2 Widgets)
+find_package(KF6Kirigami REQUIRED)
+find_package(KF6KirigamiAddons REQUIRED)
+find_package(KF6StatusNotifierItem REQUIRED)
+find_package(KF6WindowSystem REQUIRED)
+include(GNUInstallDirs)
+
+# Everything but the interface. It needs no desktop.
+add_library(core STATIC src/protocol.cpp src/session.cpp src/headset.cpp src/headset.h src/commands.cpp)
+target_include_directories(core PUBLIC src)
+target_link_libraries(core PUBLIC Qt6::Core Qt6::DBus)
+target_compile_options(core PRIVATE -Wall -Wextra)
+
+add_library(ui OBJECT src/app.cpp src/app.h src/tray.cpp src/tray.h)
+target_link_libraries(ui PUBLIC core Qt6::Quick Qt6::QuickControls2 Qt6::Widgets KF6::StatusNotifierItem KF6::WindowSystem)
+target_compile_options(ui PRIVATE -Wall -Wextra)
+qt_add_resources(ui qml PREFIX / FILES qml/Main.qml)
+
+add_executable(peats-fast src/main.cpp)
+target_link_libraries(peats-fast PRIVATE ui Qt6::Network)
+target_compile_definitions(peats-fast PRIVATE APP_VERSION="${PROJECT_VERSION}")
+
+install(TARGETS peats-fast RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES data/dev.peatsfast.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/dev.peatsfast.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+install(FILES data/dev.peatsfast.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+install(DIRECTORY data/icons/ DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/status)
+
+include(CTest)
+if(BUILD_TESTING)
+  find_package(Qt6 REQUIRED COMPONENTS Test)
+  add_executable(tests tests/tests.cpp)
+  add_executable(window-test tests/window_test.cpp)
+  target_link_libraries(tests PRIVATE core Qt6::Test)
+  target_link_libraries(window-test PRIVATE ui Qt6::Test)
+  add_test(NAME logic COMMAND tests)
+  add_test(NAME virtual-headphones
+           COMMAND ${CMAKE_SOURCE_DIR}/tests/virtual.sh $<TARGET_FILE:peats-fast> $<TARGET_FILE:window-test>)
+  set_tests_properties(virtual-headphones PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 150)
+endif()

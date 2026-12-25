@@ -1,0 +1,23 @@
+# Builds the checkout this file is in. In this folder: makepkg -si
+pkgname=peats-fast
+pkgver=2.0.0
+pkgrel=1
+pkgdesc='Fast controls for SoundPEATS Space Pro headphones'
+arch=('x86_64' 'aarch64')
+license=('GPL-3.0-only')
+depends=('qt6-base' 'qt6-declarative' 'kirigami' 'kirigami-addons' 'qqc2-desktop-style'
+         'kstatusnotifieritem' 'kwindowsystem' 'bluez' 'hicolor-icon-theme')
+makedepends=('cmake')
+
+build() {
+  cmake -S "$startdir/.." -B build -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build
+}
+
+check() {
+  ctest --test-dir build --output-on-failure -R logic
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}
