@@ -6,16 +6,22 @@ No account, no ads, no internet access.
 
 | | |
 |---|---|
-| [**android/**](android) | Android 8 and later. Material 3 Expressive, a Quick Settings tile, strong vibration. |
-| [**linux/**](linux) | CachyOS and other Arch-based systems. A Kirigami window, a Plasma tray icon and a command line. |
+| [**android/**](android) | Built for Android 8 and later, tested only on a Galaxy S24 FE. Material 3 Expressive, a Quick Settings tile, strong vibration. |
+| [**linux/**](linux) | Built for Arch-based systems, tested only on CachyOS. A Kirigami window, a Plasma tray icon and a command line. |
 
 ![Android, light and dark](docs/android.png)
 
 ![Linux, Breeze and Breeze Dark](docs/linux.png)
 
+## Download
+
+The APK and the CachyOS/Arch package are under [Releases](https://github.com/Zeero59/peats-fast/releases/latest).
+Install the package with `sudo pacman -U` and its file name.
+
 ## Good to know
 
-- **Status:** tested against simulated headphones only. Nobody has publicly confirmed these commands on a real Space Pro yet.
+- **Tested only on a Samsung Galaxy S24 FE (Android) and on CachyOS (Linux).** Other phones and other Linux systems are untested.
+- The automated tests use simulated headphones. Nobody has publicly confirmed these commands on a real Space Pro yet.
 - Only one app on one device can control the headphones at a time. Close the SoundPEATS app, and Peats Fast on other
   devices, first. Peats Fast lets go about 20 seconds after you leave it.
 - The official app sends its own saved equaliser when it connects, replacing the one set here. The headphones
