@@ -59,6 +59,8 @@ dependencies {
     testImplementation(compose)
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.16")
+    // Robolectric 4.16 brings an ASM that can't read Java 27 classes.
+    testImplementation(platform("org.ow2.asm:asm-bom:9.11.1"))
     testImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
