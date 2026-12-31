@@ -21,7 +21,9 @@ Install the package with `sudo pacman -U` and its file name.
 ## Good to know
 
 - **Tested only on a Samsung Galaxy S24 FE (Android) and on CachyOS (Linux).** Other phones and other Linux systems are untested.
-- The automated tests use simulated headphones. Nobody has publicly confirmed these commands on a real Space Pro yet.
+- **Use it at your own risk.** The author has tested it on their own Space Pro, but takes no responsibility for any damage,
+  data loss or other problem it causes. It comes with no warranty; see sections 15 and 16 of the [licence](LICENSE).
+- The automated tests use simulated headphones.
 - Only one app on one device can control the headphones at a time. Close the SoundPEATS app, and Peats Fast on other
   devices, first. Peats Fast lets go about 20 seconds after you leave it.
 - The official app sends its own saved equaliser when it connects, replacing the one set here. The headphones

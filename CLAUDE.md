@@ -42,8 +42,6 @@ uploads the APK and the Arch package as a new GitHub release. If a test fails it
 ./publish.sh "What changed"
 ```
 
-Keep the repository private unless the user says otherwise.
-
 ## Rules
 
 - Never send voice prompt language (`0322`), factory reset (`0305`) or reboot (`0316`). The first put a sibling model
@@ -57,5 +55,5 @@ Keep the repository private unless the user says otherwise.
 
 Tested only on a Samsung Galaxy S24 FE and on CachyOS. Keep the README saying so.
 
-The automated tests use simulated headphones. The commands are not yet confirmed on a real Space Pro, and the
-vibration strength not yet felt on a phone. On Android, **Copy diagnostics** gives the last messages exchanged.
+The automated tests use simulated headphones. The owner has also tested the apps on a real Space Pro. Keep the README's
+"use it at your own risk" note. On Android, **Copy diagnostics** gives the last messages exchanged.
